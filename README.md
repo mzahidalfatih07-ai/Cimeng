@@ -1,4 +1,4 @@
-# LUMINA PVC
+# CIMENG PVC
 
 Dua halaman yang saling terhubung:
 
@@ -9,7 +9,7 @@ Dua halaman yang saling terhubung:
 
 ## Struktur
 ```
-lumina-pvc/
+cimeng-pvc/
 ├─ index.html  css/style.css  js/{patterns,lamp,parts,k3,hpp}.js     web utama
 ├─ simulator.html  css/sim.css  js/{config,sim}.js                    simulator
 └─ figma/                                                             file desain (html.to.design)

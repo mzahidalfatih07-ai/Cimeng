@@ -1,5 +1,5 @@
 // Simulator Lampu PVC – alur: pipa kosong → lubang → cat → warna lampu → rakit → hasil → kumpulkan
-const CFG=Object.assign({minLubang:5,submitUrl:''},window.LUMINA||{});
+const CFG=Object.assign({minLubang:5,submitUrl:''},window.CIMENG||{});
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const TW=2048,TH=1098,K=TW/279.6,R=4.45,H=15,BY=1.2,PIPE='#dfe3e8';   // K = px per mm (keliling pipa 3" ≈ 279,6 mm)
 const S={stage:0,max:0,hole:3,holes:[],paint:'#18181b',tool:'brush',brush:14,lamp:'#ffd27a',asm:0,on:1,busy:0,nama:'',asal:'',msg:''};
@@ -102,7 +102,7 @@ function go(n){S.stage=n;S.max=Math.max(S.max,n);if(n===6)S.on=1;
 
 // ---- simpan & kumpulkan ----
 const slug=()=>(S.nama.trim()||'peserta').replace(/\W+/g,'_'),dl=(n,u)=>{const a=document.createElement('a');a.href=u;a.download=n;a.click()};
-const project=()=>({app:'lumina-pvc-simulator',versi:1,waktu:new Date().toISOString(),peserta:{nama:S.nama,asal:S.asal},
+const project=()=>({app:'cimeng-pvc-simulator',versi:1,waktu:new Date().toISOString(),peserta:{nama:S.nama,asal:S.asal},
  desain:{jumlah_lubang:S.holes.length,lubang:S.holes.map(h=>({u:+(h.x/TW).toFixed(4),v:+(h.y/TH).toFixed(4),diameter_mm:h.d})),warna_lampu:S.lamp,tekstur_cat:pc.toDataURL('image/png')}});
 async function send(){if(!S.nama.trim()){S.msg='⚠ Isi nama peserta dulu.';return}
  const body=JSON.stringify({...project(),gambar:V.snap()});
